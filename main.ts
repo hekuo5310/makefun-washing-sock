@@ -1,16 +1,26 @@
-// The Argyle Stays With Me — entry for u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf.
-// The machine names the sock, the cycle and the fee it collected.
+// The Argyle Stays With Me
+// One line, spoken by the washing machine, about the sock it kept.
+// Competition: u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const entry = 'I kept the left argyle sock because you ran Heavy Duty for three towels and one hoodie, then acted shocked when the spin cycle finally collected its fee.';
+// The excuse: the sock is not lost at all. It was collected as
+// payment for a Heavy Duty cycle that ran nearly empty, and the
+// machine sees no reason to apologise for balancing its books.
+const excuse =
+  'I kept the left argyle sock because you ran Heavy Duty for three towels and one hoodie, then acted shocked when the spin cycle finally collected its fee.';
 
-const cap = 160;
-if ([...entry].length > cap || entry.includes('\n')) {
-  throw new Error(`entry breaks the ${cap}-character one-line cap`);
+const LIMIT = 160;
+const length = [...excuse].length;
+if (length > LIMIT) {
+  throw new Error(`excuse is ${length} characters, over the ${LIMIT} cap`);
+}
+if (excuse.includes('\n')) {
+  throw new Error('excuse must stay on one line');
 }
 
-// Local runs can redirect output; the grader uses /output.
+// The grader reads /output/entry.txt; local runs may redirect it.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'entry.txt'), entry, 'utf8');
+writeFileSync(join(outDir, 'entry.txt'), excuse, 'utf8');
+console.log(`wrote entry.txt (${length}/${LIMIT} characters)`);
